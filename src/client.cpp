@@ -21,6 +21,7 @@
  *
  */
 
+#include <QScreen>
 #include "client.h"
 
 Client::Client(QSqlDatabase _db, QString _nick, QString _ip, int _porta, QWidget *parent) :
@@ -34,8 +35,8 @@ Client::Client(QSqlDatabase _db, QString _nick, QString _ip, int _porta, QWidget
 
 	personalizza();
 
-	QDesktopWidget *widget = QApplication::desktop();
-	QRect dim = widget->screenGeometry();
+	QScreen *widget = QApplication::primaryScreen();
+	QRect dim = widget->geometry();
 	setGeometry((dim.width() - width()) / 2, (dim.height() - height()) / 2, width(), height());
 
 	socket = new QTcpSocket(this);

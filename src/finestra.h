@@ -24,7 +24,7 @@
 #ifndef FINESTRA_H
 #define FINESTRA_H
 
-#include <QtGui>
+#include <QtWidgets>
 #include <QSqlDatabase>
 #include <QSqlQuery>
 

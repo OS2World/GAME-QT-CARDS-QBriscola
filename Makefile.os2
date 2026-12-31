@@ -1,0 +1,102 @@
+# Qt 6 build for OS/2 and ArcaOS (needs gcc-c++, make and qt6-qtbase-devel).
+# A plain Makefile: qmake cannot parse the include paths of this GCC.
+SHELL = /@unixroot/usr/bin/sh
+export SHELL
+QT = /@unixroot/usr/lib/qt6
+CXXFLAGS = $(EXTRAINC) -std=c++17 -O2 -Zomf -march=i686 -mstackrealign -DQT_NO_IPV6 -DQT_NO_DEBUG \
+           -I. -I$(QT)/include -I$(QT)/include/QtSql -I$(QT)/include/QtNetwork -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore \
+           -Isrc
+LDFLAGS = -Zomf -Zstack 0x2000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
+LIBS = $(EXTRALIB) -L$(QT)/lib -lQt6Sql_dll -lQt6Network_dll -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx
+OBJS = configura.obj statistiche.obj thread.obj random.obj finestra.obj giocatore.obj avvio.obj mazzo.obj carta.obj server.obj client.obj fine.obj main.obj moc_configura.obj moc_statistiche.obj moc_thread.obj moc_finestra.obj moc_avvio.obj moc_server.obj moc_client.obj moc_fine.obj qrc_QBriscola.obj
+
+qbriscola.exe: $(OBJS)
+	g++ $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+
+.PHONY: qm
+qm:
+	$(QT)/bin/lrelease.exe -silent resources/translations/trans_Italian.ts -qm resources/translations/trans_Italian.qm
+
+%.obj: %.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+configura.obj: src/configura.cpp ui_configura.h ui_statistiche.h ui_finestra.h ui_avvio.h ui_fine.h
+	g++ $(CXXFLAGS) -c -o $@ src/configura.cpp
+
+statistiche.obj: src/statistiche.cpp ui_configura.h ui_statistiche.h ui_finestra.h ui_avvio.h ui_fine.h
+	g++ $(CXXFLAGS) -c -o $@ src/statistiche.cpp
+
+thread.obj: src/thread.cpp ui_configura.h ui_statistiche.h ui_finestra.h ui_avvio.h ui_fine.h
+	g++ $(CXXFLAGS) -c -o $@ src/thread.cpp
+
+random.obj: src/random.cpp ui_configura.h ui_statistiche.h ui_finestra.h ui_avvio.h ui_fine.h
+	g++ $(CXXFLAGS) -c -o $@ src/random.cpp
+
+finestra.obj: src/finestra.cpp ui_configura.h ui_statistiche.h ui_finestra.h ui_avvio.h ui_fine.h
+	g++ $(CXXFLAGS) -c -o $@ src/finestra.cpp
+
+giocatore.obj: src/giocatore.cpp ui_configura.h ui_statistiche.h ui_finestra.h ui_avvio.h ui_fine.h
+	g++ $(CXXFLAGS) -c -o $@ src/giocatore.cpp
+
+avvio.obj: src/avvio.cpp ui_configura.h ui_statistiche.h ui_finestra.h ui_avvio.h ui_fine.h
+	g++ $(CXXFLAGS) -c -o $@ src/avvio.cpp
+
+mazzo.obj: src/mazzo.cpp ui_configura.h ui_statistiche.h ui_finestra.h ui_avvio.h ui_fine.h
+	g++ $(CXXFLAGS) -c -o $@ src/mazzo.cpp
+
+carta.obj: src/carta.cpp ui_configura.h ui_statistiche.h ui_finestra.h ui_avvio.h ui_fine.h
+	g++ $(CXXFLAGS) -c -o $@ src/carta.cpp
+
+server.obj: src/server.cpp ui_configura.h ui_statistiche.h ui_finestra.h ui_avvio.h ui_fine.h
+	g++ $(CXXFLAGS) -c -o $@ src/server.cpp
+
+client.obj: src/client.cpp ui_configura.h ui_statistiche.h ui_finestra.h ui_avvio.h ui_fine.h
+	g++ $(CXXFLAGS) -c -o $@ src/client.cpp
+
+fine.obj: src/fine.cpp ui_configura.h ui_statistiche.h ui_finestra.h ui_avvio.h ui_fine.h
+	g++ $(CXXFLAGS) -c -o $@ src/fine.cpp
+
+main.obj: src/main.cpp ui_configura.h ui_statistiche.h ui_finestra.h ui_avvio.h ui_fine.h
+	g++ $(CXXFLAGS) -c -o $@ src/main.cpp
+
+moc_configura.cpp: src/configura.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_statistiche.cpp: src/statistiche.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_thread.cpp: src/thread.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_finestra.cpp: src/finestra.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_avvio.cpp: src/avvio.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_server.cpp: src/server.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_client.cpp: src/client.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_fine.cpp: src/fine.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+ui_configura.h: ui/configura.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_statistiche.h: ui/statistiche.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_finestra.h: ui/finestra.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_avvio.h: ui/avvio.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_fine.h: ui/fine.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+qrc_QBriscola.cpp: resources/QBriscola.qrc qm
+	$(QT)/bin/rcc.exe -name QBriscola resources/QBriscola.qrc -o $@

@@ -24,7 +24,7 @@
 #ifndef H_FINE
 #define H_FINE
 
-#include <QtGui>
+#include <QtWidgets>
 
 #include "ui_fine.h"
 

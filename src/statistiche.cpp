@@ -21,6 +21,7 @@
  *
  */
 
+#include <QScreen>
 #include "statistiche.h"
 
 Statistiche::Statistiche(QSqlDatabase _db, QWidget *parent) :
@@ -28,8 +29,8 @@ Statistiche::Statistiche(QSqlDatabase _db, QWidget *parent) :
 {
 	setupUi(this);
 
-	QDesktopWidget *widget = QApplication::desktop();
-	QRect dim = widget->screenGeometry();
+	QScreen *widget = QApplication::primaryScreen();
+	QRect dim = widget->geometry();
 	setGeometry((dim.width()-width())/2, (dim.height()-height())/2, width(), height());
 
 	db = _db;

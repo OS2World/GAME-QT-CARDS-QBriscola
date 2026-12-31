@@ -25,7 +25,7 @@
 #define H_SERVER
 
 #include <QtNetwork>
-#include <QtGui>
+#include <QtWidgets>
 #include <QSqlDatabase>
 #include <QSqlQuery>
 #include <QSqlResult>

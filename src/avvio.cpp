@@ -21,6 +21,7 @@
  *
  */
 
+#include <QScreen>
 #include "avvio.h"
 #include "finestra.h"
 #include "client.h"
@@ -118,14 +119,14 @@ void Avvio::salvaImpostazioni()
 
 	QTextStream out(&file);
 
-	out << comboBox->currentIndex() << endl;
-	out << lineEditNick->text() << endl;
-	out << spinBoxServerPorta->value() << endl;
-	out << lineEditClientIp->text() << endl;
-	out << spinBoxClientPorta->value() << endl;
-	out << height() << endl;
-	out << width() << endl;
-	out << comboBoxCarte->currentIndex() << endl;
+	out << comboBox->currentIndex() << Qt::endl;
+	out << lineEditNick->text() << Qt::endl;
+	out << spinBoxServerPorta->value() << Qt::endl;
+	out << lineEditClientIp->text() << Qt::endl;
+	out << spinBoxClientPorta->value() << Qt::endl;
+	out << height() << Qt::endl;
+	out << width() << Qt::endl;
+	out << comboBoxCarte->currentIndex() << Qt::endl;
 }
 
 void Avvio::leggiImpostazioni()
@@ -149,8 +150,8 @@ void Avvio::leggiImpostazioni()
 	if ((h == 0) && (w == 0))
 		return;
 
-	QDesktopWidget *widget = QApplication::desktop();
-	QRect dim = widget->screenGeometry();
+	QScreen *widget = QApplication::primaryScreen();
+	QRect dim = widget->geometry();
 	setGeometry((dim.width() - w) / 2, (dim.height() - h) / 2, w, h);
 }
 

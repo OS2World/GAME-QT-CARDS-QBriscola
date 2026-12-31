@@ -24,7 +24,7 @@
 #ifndef CONFIGURA_H_
 #define CONFIGURA_H_
 
-#include <QtGui>
+#include <QtWidgets>
 
 #include "ui_configura.h"
 

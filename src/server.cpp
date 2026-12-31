@@ -21,6 +21,7 @@
  *
  */
 
+#include <QScreen>
 #include "server.h"
 
 Server::Server(QSqlDatabase _db, QString _nick, int _porta, QWidget *parent) :
@@ -33,8 +34,8 @@ Server::Server(QSqlDatabase _db, QString _nick, int _porta, QWidget *parent) :
 
 	personalizza();
 
-	QDesktopWidget *widget = QApplication::desktop();
-	QRect dim = widget->screenGeometry();
+	QScreen *widget = QApplication::primaryScreen();
+	QRect dim = widget->geometry();
 	setGeometry((dim.width() - width()) / 2, (dim.height() - height()) / 2, width(), height());
 
 	th = new Thread();

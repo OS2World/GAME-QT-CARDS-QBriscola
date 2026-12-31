@@ -21,6 +21,7 @@
  *
  */
 
+#include <QScreen>
 #include "finestra.h"
 
 Finestra::Finestra(QSqlDatabase _db, QString _nick, QWidget *parent) :
@@ -46,8 +47,8 @@ Finestra::Finestra(QSqlDatabase _db, QString _nick, QWidget *parent) :
 	connect(th, SIGNAL(segnaleRaccoltaG2()), this, SLOT(riceviSegnaleRaccoltaG2()), Qt::QueuedConnection);
 	connect(conf, SIGNAL(segnaleAggiornaThread(int)), this, SLOT(aggiornaThread(int)), Qt::QueuedConnection);
 
-	QDesktopWidget *widget = QApplication::desktop();
-	QRect dim = widget->screenGeometry();
+	QScreen *widget = QApplication::primaryScreen();
+	QRect dim = widget->geometry();
 	setGeometry((dim.width()-width())/2, (dim.height()-height())/2, width(), height());
 	setWindowTitle("QBriscola - " + nick + " vs Computer");
 	groupBoxG1->setTitle(nick);

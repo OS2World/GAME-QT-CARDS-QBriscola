@@ -22,7 +22,7 @@
 */
 
 #include "mazzo.h"
-#include <QtGui>
+#include <QtWidgets>
 
 Mazzo::Mazzo()
 {

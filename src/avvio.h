@@ -24,7 +24,7 @@
 #ifndef H_AVVIO
 #define H_AVVIO
 
-#include <QtGui>
+#include <QtWidgets>
 #include <QSqlDatabase>
 #include <QSqlQuery>
 #include <QSqlResult>

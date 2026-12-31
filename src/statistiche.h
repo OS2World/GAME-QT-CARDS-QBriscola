@@ -24,7 +24,7 @@
 #ifndef STATISTICHE_H_
 #define STATISTICHE_H_
 
-#include <QtGui>
+#include <QtWidgets>
 #include <QSqlDatabase>
 #include <QSqlQuery>
 #include <QSqlTableModel>

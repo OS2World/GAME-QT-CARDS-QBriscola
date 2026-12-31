@@ -21,6 +21,7 @@
  *
  */
 
+#include <QScreen>
 #include "configura.h"
 
 Configura::Configura(QWidget *parent) :
@@ -28,8 +29,8 @@ Configura::Configura(QWidget *parent) :
 {
 	setupUi(this);
 
-	QDesktopWidget *widget = QApplication::desktop();
-	QRect dim = widget->screenGeometry();
+	QScreen *widget = QApplication::primaryScreen();
+	QRect dim = widget->geometry();
 	setGeometry((dim.width()-width())/2, (dim.height()-height())/2, width(), height());
 
 	connect(slider, SIGNAL(valueChanged(int)), this, SLOT(aggiornaText(int)));
@@ -69,7 +70,7 @@ void Configura::applica()
 
 	QTextStream out(&file);
 
-	out << ms << endl;
+	out << ms << Qt::endl;
 
 	setVisible(false);
 }

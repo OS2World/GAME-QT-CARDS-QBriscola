@@ -25,7 +25,7 @@
 #define THREAD_H_
 
 #include <QThread>
-#include <QtGui>
+#include <QtWidgets>
 
 class Thread : public QThread
 {

@@ -21,6 +21,7 @@
 *
 */
 
+#include "os2keys.h"
 #include <QApplication>
 #include <QTranslator>
 #include <QtCore>
@@ -33,6 +34,7 @@
 int main(int argc, char* argv[])
 {
 	QApplication app(argc, argv);
+	new Os2Keys(&app);
 
 	QSplashScreen *splash = new QSplashScreen(QPixmap(":icons/avvio.png"));
 	splash->show();

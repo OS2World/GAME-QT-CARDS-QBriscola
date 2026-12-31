@@ -25,7 +25,7 @@
 #define CLIENT_H_
 
 #include <QtNetwork>
-#include <QtGui>
+#include <QtWidgets>
 #include <QSqlDatabase>
 #include <QSqlQuery>
 #include <QSqlResult>
